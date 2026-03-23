@@ -1,0 +1,426 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Poster Promosi JOSSOFFICIAL - Static Shift Racing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0f1e;
+            font-family: 'Poppins', 'Segoe UI', 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        /* TEMA GAME STATIC SHIFT RACING - KARTU UTAMA */
+        .poster {
+            max-width: 1100px;
+            width: 100%;
+            background: linear-gradient(145deg, #101624 0%, #070b14 100%);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.6), 0 0 0 2px rgba(255, 100, 0, 0.1) inset, 0 0 15px rgba(255,60,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Elemen racing stripes */
+        .poster::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff3c00, #ffaa00, #ff3c00);
+            z-index: 5;
+        }
+
+        .poster::after {
+            content: "";
+            position: absolute;
+            bottom: 20px;
+            right: -30px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,80,0,0.15) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header dengan nama JOSSOFFICIAL di setiap sudut */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 28px 12px 28px;
+            border-bottom: 2px solid rgba(255, 140, 0, 0.5);
+            background: rgba(0,0,0,0.4);
+            flex-wrap: wrap;
+        }
+
+        .corner-left, .corner-right {
+            font-size: 0.9rem;
+            font-weight: 800;
+            background: #000000aa;
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            color: #ffb347;
+            text-shadow: 0 0 3px #ff7e00;
+            letter-spacing: 1px;
+            border-left: 3px solid #ff7e00;
+            border-right: 3px solid #ff7e00;
+            font-family: monospace;
+        }
+
+        .brand-center {
+            text-align: center;
+        }
+
+        .brand-center h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FF8C00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px black;
+        }
+
+        .tagline {
+            color: #ffbe76;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #00000070;
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 20px;
+        }
+
+        /* konten utama scrollable namun tetap rapi */
+        .content {
+            padding: 20px 28px 30px 28px;
+            max-height: 75vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+
+        /* judul section */
+        .section-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin: 20px 0 10px 0;
+            color: #FFB347;
+            border-left: 8px solid #ff6a00;
+            padding-left: 18px;
+            background: linear-gradient(90deg, #ffb34720, transparent);
+        }
+
+        .grid-coin {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+            background: #0b0f1ad9;
+            border-radius: 28px;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ffb34740;
+        }
+
+        .coin-item {
+            background: #11161f;
+            border-radius: 30px;
+            padding: 8px 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.1s linear;
+            box-shadow: 0 2px 5px black;
+            border-bottom: 2px solid #ff8c42;
+        }
+
+        .coin-num {
+            color: #FFD966;
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .price {
+            color: #f5f5f5;
+            font-weight: 700;
+            background: #00000060;
+            border-radius: 20px;
+            padding: 2px 8px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .level-block {
+            background: #0c1120;
+            border-radius: 28px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff9f4a;
+        }
+
+        .level-range {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffaa55;
+            margin-bottom: 12px;
+        }
+
+        .level-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            background: #05080f;
+            padding: 12px;
+            border-radius: 24px;
+            margin: 8px 0;
+        }
+
+        .level-step {
+            background: #1e2538;
+            border-radius: 28px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #ccc;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .total-harga {
+            background: #ff8c4210;
+            padding: 8px 16px;
+            border-radius: 40px;
+            text-align: right;
+            font-weight: bold;
+            color: #ffbe76;
+            margin-top: 8px;
+        }
+
+        .paket-full {
+            background: linear-gradient(95deg, #ff880033, #ff510033);
+            border-radius: 30px;
+            padding: 18px;
+            text-align: center;
+            border: 1px solid #ffaa44;
+            margin: 20px 0;
+        }
+
+        .paket-full h3 {
+            font-size: 1.8rem;
+            color: #ffaa33;
+        }
+
+        .harga-coret {
+            text-decoration: line-through;
+            color: #aaa;
+            font-size: 1rem;
+        }
+
+        .harga-paket {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffd966;
+        }
+
+        .footer-wa {
+            background: #000000aa;
+            border-radius: 60px;
+            margin-top: 30px;
+            padding: 18px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            backdrop-filter: blur(5px);
+            border: 1px solid #ffaa33;
+        }
+
+        .wa-number {
+            color: #25d366;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            background: #00000080;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-family: monospace;
+        }
+
+        /* tambahan sudut lainnya */
+        .extra-corner {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 28px 20px 28px;
+            font-size: 0.7rem;
+            color: #ffae70;
+            border-top: 1px dashed #ffaa3355;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0f1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff8c42;
+            border-radius: 10px;
+        }
+        @media (max-width: 700px) {
+            .grid-coin {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            .brand-center h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="poster">
+    <!-- NAMA JOSSOFFICIAL DI SETIAP SUDUT (atas kiri, atas kanan, bawah kiri, bawah kanan) -->
+    <div class="header">
+        <div class="corner-left">🏁 JOSSOFFICIAL 🏁</div>
+        <div class="brand-center">
+            <h1>⚡ JOKI MISI COIN ⚡</h1>
+            <div class="tagline">STATIC SHIFT RACING • TOP UP CEPAT</div>
+        </div>
+        <div class="corner-right">🏁 JOSSOFFICIAL 🏁</div>
+    </div>
+
+    <div class="content">
+        <!-- LIST COIN LENGKAP 3.000 sampai 501.000 coin -->
+        <div class="section-title">💰 LIST HARGA JOKI COIN</div>
+        <div class="grid-coin" id="coinList"></div>
+
+        <!-- JASA JOKI LEVEL -->
+        <div class="section-title">🏆 JASA JOKI LEVEL (STATIC SHIFT)</div>
+
+        <!-- Level 1-10 -->
+        <div class="level-block">
+            <div class="level-range">🔰 LEVEL 1 → 10 (Rp1.000/level)</div>
+            <div class="level-detail" id="level1_10"></div>
+            <div class="total-harga">✨ TOTAL LEVEL 1 → 10 : Rp9.000</div>
+        </div>
+
+        <!-- Level 11-20 -->
+        <div class="level-block">
+            <div class="level-range">⚡ LEVEL 11 → 20 (Rp2.000/level)</div>
+            <div class="level-detail" id="level11_20"></div>
+            <div class="total-harga">🔥 TOTAL LEVEL 11 → 20 : Rp20.000</div>
+        </div>
+
+        <!-- Level 21-30 -->
+        <div class="level-block">
+            <div class="level-range">🏁 LEVEL 21 → 30 (Rp2.500/level)</div>
+            <div class="level-detail" id="level21_30"></div>
+            <div class="total-harga">💥 TOTAL LEVEL 21 → 30 : Rp25.000</div>
+        </div>
+
+        <!-- PAKET JOKI LEVEL FULL MAX -->
+        <div class="paket-full">
+            <h3>🚗 PAKET JOKI LEVEL FULL MAX 🚗</h3>
+            <p>Level 1 → 30 (HEMAT SUPER)</p>
+            <p><span class="harga-coret">Harga Normal : Rp54.000</span></p>
+            <p><span class="harga-paket">✨ Harga Paket : Rp35.000 ✨</span></p>
+            <p style="color:#fff;">💎 Hemat : Rp19.000 💎</p>
+            <p style="font-size:0.8rem; margin-top:6px;">✔️ FAST RESPON ✔️ AMAN TERPERCAYA</p>
+        </div>
+
+        <!-- NO WA + NAMA JOSSOFFICIAL di sudut bawah -->
+        <div class="footer-wa">
+            📞 ORDER SEKARANG 📞 <br/>
+            <span class="wa-number">📱 WA : 6282268135038</span><br/>
+            <span style="font-size:0.75rem;">( Jossofficial | Static Shift Racing )</span>
+        </div>
+    </div>
+
+    <!-- tambahan sudut bawah kiri & kanan untuk NAMA JOSSOFFICIAL -->
+    <div class="extra-corner">
+        <span>🏁 JOSSOFFICIAL 🏁</span>
+        <span>🚘 JOSSOFFICIAL 🚘</span>
+        <span>🏁 JOSSOFFICIAL 🏁</span>
+    </div>
+</div>
+
+<script>
+    // GENERATE SEMUA LIST COIN DARI 3.000 -> 501.000 (dengan step 3.000)
+    const coinContainer = document.getElementById('coinList');
+    const startCoin = 3000;
+    const endCoin = 501000;
+    const step = 3000;
+
+    let coinHtml = '';
+    for (let coin = startCoin; coin <= endCoin; coin += step) {
+        let priceIDR = (coin / 2); // karena 3000 coin = 1500, 6000 coin=3000 => rasio 0.5 rupiah/coin
+        // format rupiah tanpa desimal
+        let formattedPrice = `Rp${priceIDR.toLocaleString('id-ID')}`;
+        let formattedCoin = `${coin.toLocaleString('id-ID')} coin`;
+        coinHtml += `
+            <div class="coin-item">
+                <div class="coin-num">🎮 ${formattedCoin}</div>
+                <div class="price">💰 ${formattedPrice}</div>
+            </div>
+        `;
+    }
+    coinContainer.innerHTML = coinHtml;
+
+    // GENERASI LIST LEVEL 1-10 detail (per step)
+    const level1_10 = document.getElementById('level1_10');
+    let lvl1Html = '';
+    for (let i = 1; i <= 9; i++) {
+        let startLvl = i;
+        let endLvl = i+1;
+        let priceStep = i * 1000; // Level 1->2 = 1k, 2->3=2k ... 9->10 = 9k
+        lvl1Html += `<div class="level-step">Level ${startLvl} → ${endLvl} : Rp${priceStep.toLocaleString('id-ID')}</div>`;
+    }
+    level1_10.innerHTML = lvl1Html;
+
+    // LEVEL 11-20 : step harga 2k/level bertambah
+    const level11_20 = document.getElementById('level11_20');
+    let lvl2Html = '';
+    let multiplier = 1;
+    for (let lv = 10; lv <= 18; lv++) {
+        let startLvl = lv;
+        let endLvl = lv+1;
+        let priceStep = multiplier * 2000; // level 10->11 = 2000, 11->12=4000... 19->20=20000
+        lvl2Html += `<div class="level-step">Level ${startLvl} → ${endLvl} : Rp${priceStep.toLocaleString('id-ID')}</div>`;
+        multiplier++;
+    }
+    // menambahkan level 19->20 yang terakhir
+    lvl2Html += `<div class="level-step">Level 19 → 20 : Rp20.000</div>`;
+    level11_20.innerHTML = lvl2Html;
+
+    // LEVEL 21-30 : harga 2.5k/level progressive
+    const level21_30 = document.getElementById('level21_30');
+    let lvl3Html = '';
+    let stepCount = 1;
+    for (let lvl = 20; lvl <= 28; lvl++) {
+        let startLvl = lvl;
+        let endLvl = lvl+1;
+        let priceStep = stepCount * 2500; // 20->21=2500, 21->22=5000, dst
+        lvl3Html += `<div class="level-step">Level ${startLvl} → ${endLvl} : Rp${priceStep.toLocaleString('id-ID')}</div>`;
+        stepCount++;
+    }
+    lvl3Html += `<div class="level-step">Level 29 → 30 : Rp25.000</div>`;
+    level21_30.innerHTML = lvl3Html;
+</script>
+</body>
+</html>
+```
